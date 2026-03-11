@@ -27,7 +27,7 @@ def ai_reply(user_text):
     response = openai.ChatCompletion.create(
         model="gpt-3.5-turbo",
         messages=[
-            {"role": "system", "content": "You are a friendly talking AI assistant."},
+            {"role": "system", "content": "You are a friendly talking by Nova."},
             {"role": "user", "content": user_text}
         ]
     )
@@ -38,11 +38,12 @@ speak("Hello, I am Nova, How are you Mohit")
 while True:
     user_input = listen()
     
-    if user_input.lower() in ["exit", "quit", "stop"]:
-        speak("Goodbye!")
+    if user_input.lower() in ["exit", "wait wait wait","stop"]:
+        speak("See you Next time!")
         break
     
     if user_input != "":
         reply = ai_reply(user_input)
         print("AI:", reply)
+
         speak(reply)
